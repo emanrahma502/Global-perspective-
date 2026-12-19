@@ -13,7 +13,6 @@ const DEMO_CODES = {
   "MEMBER123#": "member",
   "PRESIDENT123": "president"
 };
-};
 
 codeForm.addEventListener("submit", function(event) {
   event.preventDefault();
