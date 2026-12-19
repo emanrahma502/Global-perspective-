@@ -1,258 +1,104 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Global Perspective | Montossoria</title>
-<meta name="description" content="The Global Perspective — a student-led publication and global affairs club at Montossoria School.">
-<style>
-:root {
-  --navy:#101e35;
-  --blue:#203b60;
-  --gold:#d9ad62;
-  --cream:#f7f5ef;
-  --white:#fff;
-  --muted:#687386;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  font-family:Georgia,serif;
-  background:var(--cream);
-  color:var(--navy);
-  line-height:1.7;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo {font-size:21px;font-weight:bold;letter-spacing:1px}
-.logo span {color:var(--gold)}
-nav {display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a {
-  color:white;text-decoration:none;font-size:14px;
-}
-nav a:hover {color:var(--gold)}
-.lang {
-  background:var(--gold);color:var(--navy);
-  border:0;padding:8px 13px;cursor:pointer;font-weight:bold;
-}
-.hero {
-  background:linear-gradient(120deg,#101e35,#29476c);
-  color:white;padding:95px 9%;
-  min-height:420px;
-  display:flex;flex-direction:column;
-  justify-content:center;
-}
-.eyebrow {
-  color:var(--gold);text-transform:uppercase;
-  letter-spacing:3px;font-size:12px;
-}
-.hero h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.08;margin:20px 0;
-  max-width:800px;
-}
-.hero h1 span {color:var(--gold)}
-.hero p {max-width:570px;color:#d8e0ea;font-size:17px}
-.btn {
-  display:inline-block;margin-top:28px;
-  padding:12px 23px;background:var(--gold);
-  color:var(--navy);text-decoration:none;
-  font-weight:bold;border:0;cursor:pointer;
-}
-section {padding:75px 9%}
-.section-label {
-  color:#a47735;text-transform:uppercase;
-  letter-spacing:2px;font-size:12px;
-}
-h2 {font-size:clamp(28px,4vw,42px);margin:10px 0 22px}
-.intro {max-width:720px;color:#536074}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;margin-top:35px;
-}
-.card {
-  background:white;padding:28px;
-  border-top:3px solid var(--gold);
-}
-.card h3 {margin-bottom:12px;font-size:21px}
-.card p {color:var(--muted);font-size:15px}
-.number {font-size:30px;color:#b58a4b;margin-bottom:10px}
-.dark {background:var(--navy);color:white}
-.dark .intro {color:#d0d8e4}
-.dark .card {background:#1c304d;color:white}
-.dark .card p {color:#d0d8e4}
-.join {
-  background:#eae4d7;
-  text-align:center;
-}
-.join .intro {margin:auto}
-footer {
-  background:#0b1729;color:#c5cedb;
-  padding:30px 9%;font-size:13px;
-}
-footer strong {color:var(--gold)}
-footer p {margin:5px 0}
-hr {border:0;border-top:1px solid #d9d5ca;margin:25px 0}
-@media(max-width:600px) {
-  header {padding:18px 5%}
-  nav {gap:12px}
-  nav a {font-size:12px}
-  section {padding:55px 7%}
-  .hero {padding:75px 7%}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e35">
+<meta name="description" content="The Global Perspective members portal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>The Global Perspective</title>
 </head>
 <body>
-
-<header>
-  <div class="logo">THE <span>GLOBAL</span> PERSPECTIVE.</div>
-  <nav>
-    <a href="#about" data-en="About" data-am="ስለ እኛ">About</a>
-    <a href="#activities" data-en="Activities" data-am="ተግባራት">Activities</a>
-    <a href="#vision" data-en="Our vision" data-am="ራዕያችን">Our vision</a>
-    <a href="#join" data-en="Join us" data-am="ተቀላቀሉን">Join us</a>
-    <button class="lang" onclick="toggleLanguage()">አማ</button>
-  </nav>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="The Global Perspective home"><span>THE</span> GLOBAL<br><b>PERSPECTIVE.</b></a>
+  <button id="logoutBtn" class="quiet hidden">Sign out</button>
 </header>
 
 <main>
-<div class="hero">
-  <div class="eyebrow" data-en="Montossoria School · Grades 7 & 8"
-       data-am="ሞንቶሶሪያ ትምህርት ቤት · 7ኛ እና 8ኛ ክፍል">
-    Montossoria School · Grades 7 & 8
+<section id="gate" class="gate">
+  <p class="eyebrow">MONTOSSORIA · GRADES 7 &amp; 8</p>
+  <h1>Ideas cross<br><em>boundaries.</em></h1>
+  <p class="lead">A community for curious minds, thoughtful conversations and young perspectives.</p>
+  <form id="codeForm" class="panel">
+    <label for="inviteCode">MEMBERSHIP INVITATION CODE</label>
+    <input id="inviteCode" autocomplete="off" placeholder="Enter your invitation code" required>
+    <button class="primary" type="submit">ENTER THE COMMUNITY <span>→</span></button>
+    <p id="gateMessage" class="hint">This is a demonstration build. Do not use real student information or real passwords.</p>
+  </form>
+  <div class="demo-note"><b>Demo access:</b> Member code <code>GLOBE-DEMO</code> · President preview <code>PRESIDENT-DEMO</code></div>
+</section>
+
+<section id="app" class="hidden">
+  <div class="welcome">
+    <p class="eyebrow">MEMBERS' PORTAL</p>
+    <h1 id="welcomeTitle">Welcome to the community.</h1>
+    <p class="lead">Think globally. Speak thoughtfully. Make an impact.</p>
   </div>
-  <h1 data-en="Think beyond. Understand the world."
-      data-am="ከዚያ በላይ አስቡ። ዓለምን ተረዱ።">
-    Think beyond. <span>Understand</span> the world.
-  </h1>
-  <p data-en="A space for curious minds, young voices and ideas that matter. Explore global affairs, question perspectives and discover the world around you."
-     data-am="ለማወቅ ጉጉት ላላቸው አእምሮዎች፣ ለወጣት ድምፆች እና ጠቃሚ ሀሳቦች የተዘጋጀ ቦታ።">
-    A space for curious minds, young voices and ideas that matter. Explore global affairs, question perspectives and discover the world around you.
-  </p>
-  <a href="#about" class="btn" data-en="Discover our purpose →" data-am="ዓላማችንን ይወቁ →">Discover our purpose →</a>
-</div>
+  <nav class="tabs" aria-label="Portal sections">
+    <button class="tab active" data-view="home">Overview</button>
+    <button class="tab" data-view="purpose">Our purpose</button>
+    <button class="tab" data-view="announcements">Notice board</button>
+    <button class="tab" data-view="members">Members</button>
+    <button class="tab" data-view="elections">Elections</button>
+    <button id="adminTab" class="tab hidden" data-view="admin">President desk</button>
+  </nav>
 
-<section id="about">
-  <div class="section-label">01 / WHO WE ARE</div>
-  <h2 data-en="A different way to see the world."
-      data-am="ዓለምን በተለየ መንገድ ማየት።">
-    A different way to see the world.
-  </h2>
-  <p class="intro"
-     data-en="The Global Perspective is a student-led club and publication at Montossoria School for Grades 7 and 8. We bring together students interested in international affairs, journalism, culture, society and meaningful conversations."
-     data-am="ግሎባል ፐርስፔክቲቭ በሞንቶሶሪያ ትምህርት ቤት ለ7ኛ እና 8ኛ ክፍል ተማሪዎች የተዘጋጀ በተማሪዎች የሚመራ ክበብ እና ህትመት ነው።">
-    The Global Perspective is a student-led club and publication at Montossoria School for Grades 7 and 8. We bring together students interested in international affairs, journalism, culture, society and meaningful conversations.
-  </p>
-</section>
+  <section id="view-home" class="view">
+    <div class="section-head"><p class="eyebrow">YOUR COMMUNITY</p><h2>At a glance</h2></div>
+    <div class="tiles">
+      <article class="tile"><span>01</span><h3>Notice board</h3><p>Meeting dates, schedules and important updates.</p><button class="textbtn" data-go="announcements">View notices →</button></article>
+      <article class="tile"><span>02</span><h3>Our members</h3><p>Meet the people and roles that make the club work.</p><button class="textbtn" data-go="members">View directory →</button></article>
+      <article class="tile"><span>03</span><h3>Vice-president election</h3><p>Candidate information and quarterly election updates.</p><button class="textbtn" data-go="elections">Open elections →</button></article>
+    </div>
+    <article class="feature"><p class="eyebrow">NEXT STEP</p><h2>Curiosity is where change begins.</h2><p>Read the latest notices and take part in respectful, informed discussion.</p></article>
+  </section>
 
-<section class="dark" id="activities">
-  <div class="section-label">02 / WHAT WE DO</div>
-  <h2 data-en="Ideas become impact." data-am="ሀሳቦች ተጽዕኖ ይፈጥራሉ።">Ideas become impact.</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="number">01</div>
-      <h3 data-en="Global Affairs" data-am="ዓለም አቀፍ ጉዳዮች">Global Affairs</h3>
-      <p data-en="Explore international events, countries, diplomacy and global challenges."
-         data-am="ዓለም አቀፍ ክስተቶችን፣ ዲፕሎማሲን እና ዓለም አቀፍ ችግሮችን ማጥናት።">
-        Explore international events, countries, diplomacy and global challenges.
-      </p>
+  <section id="view-purpose" class="view hidden">
+    <p class="eyebrow">01 / WHY WE EXIST</p><h2>Our purpose</h2>
+    <p class="longcopy">The Global Perspective is a student-led club and publication for Grades 7 and 8 at Montossoria. We bring together students interested in international affairs, journalism, culture, society and meaningful conversations.</p>
+    <div class="tiles">
+      <article class="tile"><span>MISSION</span><h3>Informed young voices</h3><p>Help students become curious, open-minded and responsible global citizens.</p></article>
+      <article class="tile"><span>ACTIVITIES</span><h3>Explore and express</h3><p>Global affairs, student journalism, debate, research and cultural awareness.</p></article>
+      <article class="tile"><span>VISION</span><h3>Wider horizons</h3><p>A community where students think critically and respect different perspectives.</p></article>
     </div>
-    <div class="card">
-      <div class="number">02</div>
-      <h3 data-en="Student Journalism" data-am="የተማሪዎች ጋዜጠኝነት">Student Journalism</h3>
-      <p data-en="Write articles, share opinions and tell stories that deserve attention."
-         data-am="ጽሑፎችን መጻፍ፣ ሀሳቦችን ማጋራት እና ታሪኮችን ማቅረብ።">
-        Write articles, share opinions and tell stories that deserve attention.
-      </p>
-    </div>
-    <div class="card">
-      <div class="number">03</div>
-      <h3 data-en="Debate & Discussion" data-am="ክርክር እና ውይይት">Debate & Discussion</h3>
-      <p data-en="Challenge ideas respectfully and learn to understand different perspectives."
-         data-am="ሀሳቦችን በአክብሮት መመርመር እና የተለያዩ አመለካከቶችን መረዳት።">
-        Challenge ideas respectfully and learn to understand different perspectives.
-      </p>
-    </div>
-    <div class="card">
-      <div class="number">04</div>
-      <h3 data-en="Culture & Society" data-am="ባህል እና ማህበረሰብ">Culture & Society</h3>
-      <p data-en="Discover cultures, identities, traditions and the experiences that connect us."
-         data-am="ባህሎችን፣ ማንነቶችን እና ሰዎችን የሚያገናኙ ልምዶችን ማወቅ።">
-        Discover cultures, identities, traditions and the experiences that connect us.
-      </p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="vision">
-  <div class="section-label">03 / OUR VISION</div>
-  <h2 data-en="Young minds. Wider horizons."
-      data-am="ወጣት አእምሮዎች። ሰፊ አድማሶች።">
-    Young minds. Wider horizons.
-  </h2>
-  <p class="intro"
-     data-en="We envision a school community where students think critically, communicate confidently, respect differences and understand that their voices can contribute to a better world."
-     data-am="ተማሪዎች በጥልቀት የሚያስቡ፣ በመተማመን የሚግባቡ፣ ልዩነቶችን የሚያከብሩ እና ድምፃቸው ለተሻለ ዓለም አስተዋጽኦ ማድረግ እንደሚችል የሚረዱበት የትምህርት ቤት ማህበረሰብ እንመኛለን።">
-    We envision a school community where students think critically, communicate confidently, respect differences and understand that their voices can contribute to a better world.
-  </p>
-</section>
+  <section id="view-announcements" class="view hidden">
+    <p class="eyebrow">02 / STAY INFORMED</p><h2>Notice board</h2>
+    <p class="muted">Meeting announcements, schedules, deadlines and club updates.</p>
+    <div id="noticeList" class="stack"></div>
+    <p id="emptyNotices" class="empty">No announcements have been posted yet.</p>
+  </section>
 
-<section class="join" id="join">
-  <div class="section-label">04 / BECOME PART OF IT</div>
-  <h2 data-en="Your perspective matters."
-      data-am="የእርስዎ አመለካከት ጠቃሚ ነው።">
-    Your perspective matters.
-  </h2>
-  <p class="intro"
-     data-en="Are you a Grade 7 or 8 student at Montossoria School? Interested in writing, discussing ideas and learning about the world? We would love to hear from you."
-     data-am="በሞንቶሶሪያ ትምህርት ቤት የ7ኛ ወይም 8ኛ ክፍል ተማሪ ነዎት? ሀሳቦችን ማጋራት እና ዓለምን ማወቅ ይፈልጋሉ?">
-    Are you a Grade 7 or 8 student at Montossoria School? Interested in writing, discussing ideas and learning about the world? We would love to hear from you.
-  </p>
-  <a class="btn" href="mailto:YOUR-SCHOOL-EMAIL-HERE"
-     data-en="Contact the club →" data-am="ክበቡን ያግኙ →">
-    Contact the club →
-  </a>
-  <p style="font-size:12px;margin-top:15px;color:#687386">
-    Replace the email address in the code with an approved club contact.
-  </p>
+  <section id="view-members" class="view hidden">
+    <p class="eyebrow">03 / THE PEOPLE</p><h2>Members directory</h2>
+    <p class="muted">A directory of club roles. Names shown here are sample placeholders.</p>
+    <div id="memberList" class="member-list"></div>
+  </section>
+
+  <section id="view-elections" class="view hidden">
+    <p class="eyebrow">04 / MEMBER PARTICIPATION</p><h2>Vice-president elections</h2>
+    <div class="feature"><span class="pill">QUARTERLY · EVERY 3 MONTHS</span><h3>Election information</h3><p>The president publishes the election dates, eligibility rules and candidate statements here. Voting should be private, one vote per eligible member, and independently verifiable.</p></div>
+    <div id="electionInfo" class="stack"></div>
+    <p class="hint">Voting is not enabled in this prototype. A real election needs authenticated accounts and server-side vote controls to prevent duplicate or altered votes.</p>
+  </section>
+
+  <section id="view-admin" class="view hidden">
+    <p class="eyebrow">PRESIDENT-ONLY AREA</p><h2>President desk</h2>
+    <div class="feature"><h3>Administrator access</h3><p>In the finished app, only the president's verified account will be able to publish notices, manage the directory, issue invitation codes and open elections.</p></div>
+    <form id="noticeForm" class="panel">
+      <h3>Draft an announcement (local demo)</h3>
+      <label for="noticeTitle">TITLE</label><input id="noticeTitle" required maxlength="90" placeholder="e.g. First club meeting">
+      <label for="noticeDate">DATE / TIME</label><input id="noticeDate" placeholder="e.g. To be confirmed">
+      <label for="noticeBody">DETAILS</label><textarea id="noticeBody" rows="4" required maxlength="500" placeholder="Write the announcement..."></textarea>
+      <button class="primary" type="submit">ADD DEMO ANNOUNCEMENT</button>
+    </form>
+    <p class="hint">Changes in this demo are stored only in this browser. They are not shared with other members.</p>
+  </section>
 </section>
 </main>
-
-<footer>
-  <p><strong>THE GLOBAL PERSPECTIVE.</strong></p>
-  <p>Montossoria School · Grades 7 & 8</p>
-  <p>Think globally. Speak thoughtfully. Make an impact.</p>
-  <hr>
-  <p>© 2026 The Global Perspective. Student-led initiative.</p>
-</footer>
-
-<script>
-let language = "en";
-
-function toggleLanguage() {
-  language = language === "en" ? "am" : "en";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent = element.dataset[language];
-  });
-
-  document.querySelector(".lang").textContent =
-    language === "en" ? "አማ" : "EN";
-
-  document.documentElement.lang = language;
-}
-</script>
-
+<footer><span>THE GLOBAL PERSPECTIVE.</span><span>Student voices · Wider perspectives</span></footer>
+<script src="app.js"></script>
 </body>
 </html>
-
