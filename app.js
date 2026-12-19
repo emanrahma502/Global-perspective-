@@ -1,123 +1,138 @@
 
-const DEMO_MEMBER_CODE = "GLOBE-DEMO";
-const DEMO_PRESIDENT_CODE = "PRESIDENT-DEMO";
-
-const loginScreen = document.getElementById("loginScreen");
-const appScreen = document.getElementById("appScreen");
-const codeInput = document.getElementById("accessCode");
-const loginButton = document.getElementById("loginButton");
-const errorMessage = document.getElementById("errorMessage");
+const gate = document.getElementById("gate");
+const app = document.getElementById("app");
+const codeForm = document.getElementById("codeForm");
+const inviteCode = document.getElementById("inviteCode");
+const gateMessage = document.getElementById("gateMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+const adminTab = document.getElementById("adminTab");
 
 let currentRole = "member";
 
-function login() {
-  const code = codeInput.value.trim();
+const DEMO_CODES = {
+  "GLOBE-DEMO": "member",
+  "PRESIDENT-DEMO": "president"
+};
 
-  if (code === DEMO_MEMBER_CODE) {
-    currentRole = "member";
-    openApp();
-  } else if (code === DEMO_PRESIDENT_CODE) {
-    currentRole = "president";
-    openApp();
-  } else {
-    errorMessage.textContent = "Invalid invitation code. Please try again.";
-  }
-}
+codeForm.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-function openApp() {
-  loginScreen.hidden = true;
-  appScreen.hidden = false;
+  const code = inviteCode.value.trim().toUpperCase();
+  const role = DEMO_CODES[code];
 
-  const presidentDesk = document.getElementById("presidentDesk");
-
-  if (presidentDesk) {
-    presidentDesk.hidden = currentRole !== "president";
+  if (!role) {
+    gateMessage.textContent = "Invalid invitation code.";
+    return;
   }
 
-  const roleLabel = document.getElementById("roleLabel");
+  currentRole = role;
+  gate.classList.add("hidden");
+  app.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
+  adminTab.classList.toggle("hidden", role !== "president");
 
-  if (roleLabel) {
-    roleLabel.textContent =
-      currentRole === "president" ? "President" : "Club Member";
-  }
-}
+  document.getElementById("welcomeTitle").textContent =
+    role === "president"
+      ? "Welcome, President."
+      : "Welcome to the community.";
 
-if (loginButton) {
-  loginButton.addEventListener("click", login);
-}
+  showView("home");
+});
 
-if (codeInput) {
-  codeInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") login();
-  });
-}
+logoutBtn.addEventListener("click", function() {
+  app.classList.add("hidden");
+  gate.classList.remove("hidden");
+  logoutBtn.classList.add("hidden");
+  inviteCode.value = "";
+  currentRole = "member";
+});
 
-function logout() {
-  appScreen.hidden = true;
-  loginScreen.hidden = false;
-  codeInput.value = "";
-  errorMessage.textContent = "";
-}
+function showView(name) {
+  if (name === "admin" && currentRole !== "president") return;
 
-const logoutButton = document.getElementById("logoutButton");
-
-if (logoutButton) {
-  logoutButton.addEventListener("click", logout);
-}
-
-// Save announcements on this device only.
-const announcementInput = document.getElementById("announcementInput");
-const announcementButton = document.getElementById("announcementButton");
-const announcementList = document.getElementById("announcementList");
-
-function loadAnnouncements() {
-  if (!announcementList) return;
-
-  const announcements = JSON.parse(
-    localStorage.getItem("globalPerspectiveAnnouncements") || "[]"
+  document.querySelectorAll(".view").forEach(view =>
+    view.classList.add("hidden")
   );
 
-  announcementList.innerHTML = "";
+  document.getElementById("view-" + name)?.classList.remove("hidden");
 
-  announcements.forEach((announcement) => {
-    const item = document.createElement("li");
-    item.textContent = announcement;
-    announcementList.appendChild(item);
+  document.querySelectorAll(".tab").forEach(tab =>
+    tab.classList.toggle("active", tab.dataset.view === name)
+  );
+}
+
+document.querySelectorAll("[data-view]").forEach(tab => {
+  tab.addEventListener("click", () => showView(tab.dataset.view));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => showView(button.dataset.go));
+});
+
+const members = [
+  { name: "Club President", role: "President" },
+  { name: "To be announced", role: "Vice-President" },
+  { name: "To be announced", role: "Member" }
+];
+
+const memberList = document.getElementById("memberList");
+
+members.forEach(member => {
+  const item = document.createElement("article");
+  item.className = "tile";
+  item.textContent = member.name + " — " + member.role;
+  memberList.appendChild(item);
+});
+
+const noticeForm = document.getElementById("noticeForm");
+const noticeList = document.getElementById("noticeList");
+const emptyNotices = document.getElementById("emptyNotices");
+
+function renderNotices() {
+  const notices = JSON.parse(localStorage.getItem("gpNotices") || "[]");
+  noticeList.replaceChildren();
+  emptyNotices.classList.toggle("hidden", notices.length > 0);
+
+  notices.forEach(notice => {
+    const item = document.createElement("article");
+    item.className = "tile";
+
+    const title = document.createElement("h3");
+    title.textContent = notice.title;
+
+    const date = document.createElement("p");
+    date.textContent = notice.date;
+
+    const body = document.createElement("p");
+    body.textContent = notice.body;
+
+    item.append(title, date, body);
+    noticeList.appendChild(item);
   });
 }
 
-if (announcementButton && announcementInput) {
-  announcementButton.addEventListener("click", () => {
-    if (currentRole !== "president") return;
+noticeForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  if (currentRole !== "president") return;
 
-    const message = announcementInput.value.trim();
+  const notices = JSON.parse(localStorage.getItem("gpNotices") || "[]");
 
-    if (!message) return;
-
-    const announcements = JSON.parse(
-      localStorage.getItem("globalPerspectiveAnnouncements") || "[]"
-    );
-
-    announcements.unshift(message);
-
-    localStorage.setItem(
-      "globalPerspectiveAnnouncements",
-      JSON.stringify(announcements)
-    );
-
-    announcementInput.value = "";
-    loadAnnouncements();
+  notices.unshift({
+    title: document.getElementById("noticeTitle").value.trim(),
+    date: document.getElementById("noticeDate").value.trim(),
+    body: document.getElementById("noticeBody").value.trim()
   });
-}
 
-loadAnnouncements();
+  localStorage.setItem("gpNotices", JSON.stringify(notices));
+  noticeForm.reset();
+  renderNotices();
+});
 
-// Register the service worker.
+renderNotices();
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
-      .catch((error) => {
-        console.error("Service worker registration failed:", error);
-      });
+      .catch(console.error);
   });
 }
