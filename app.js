@@ -10,8 +10,9 @@ const adminTab = document.getElementById("adminTab");
 let currentRole = "member";
 
 const DEMO_CODES = {
-  "GLOBE-DEMO": "member",
-  "PRESIDENT-DEMO": "president"
+  "MEMBER123#": "member",
+  "PRESIDENT123": "president"
+};
 };
 
 codeForm.addEventListener("submit", function(event) {
