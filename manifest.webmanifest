@@ -1,0 +1,12 @@
+
+{
+  "name": "The Global Perspective",
+  "short_name": "Global Perspective",
+  "description": "A student-led club for global awareness, journalism and discussion.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b2d",
+  "theme_color": "#101b2d",
+  "orientation": "portrait"
+}
